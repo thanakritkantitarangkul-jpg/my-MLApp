@@ -3,122 +3,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Responsive Tab Website</title>
+<title>Teachable Machine Website</title>
 
 <style>
-    body {
-        margin: 0;
+    * {
+        box-sizing: border-box;
         font-family: Arial, sans-serif;
-        background-color: #f4f7fb;
     }
 
-    /* ===== Tab Menu ===== */
+    body {
+        margin: 0;
+        background: #f5f5f5;
+    }
+
+    /* ===== TAB MENU ===== */
     .tab-menu {
         display: flex;
         justify-content: center;
-        background-color: #0b3c8a;
+        background: #333;
     }
 
     .tab-menu button {
         background: none;
         border: none;
         color: white;
-        padding: 15px 30px;
-        font-size: 1rem;
+        padding: 14px 20px;
         cursor: pointer;
+        font-size: 16px;
     }
 
     .tab-menu button.active {
-        background-color: #1e66d0;
-        font-weight: bold;
+        background: #4CAF50;
     }
 
-    /* ===== Content Area ===== */
-    .content {
+    .tab-menu button:hover {
+        background: #555;
+    }
+
+    /* ===== CONTENT ===== */
+    .tab-content {
         display: none;
-        min-height: calc(100vh - 55px);
-        display: flex;
+        height: calc(100vh - 48px);
         justify-content: center;
         align-items: center;
         text-align: center;
         padding: 20px;
     }
 
-    .content-box {
-        background-color: white;
-        max-width: 600px;
-        width: 100%;
+    .tab-content.active {
+        display: flex;
+    }
+
+    .box {
+        background: white;
         padding: 30px;
         border-radius: 10px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        max-width: 400px;
+        width: 100%;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
 
-    h1 {
-        color: #0b3c8a;
-    }
-
-    @media (max-width: 600px) {
-        .tab-menu button {
-            padding: 12px 15px;
-            font-size: 0.9rem;
-        }
+    /* Upload button */
+    label.upload-btn {
+        display: inline-block;
+        padding: 10px 18px;
+        background: #4CAF50;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 10px;
     }
 </style>
 </head>
 
 <body>
 
-<!-- ===== Tab Menu ===== -->
+<!-- ===== TAB MENU ===== -->
 <div class="tab-menu">
     <button class="tab-btn active" onclick="openTab('home')">Home</button>
     <button class="tab-btn" onclick="openTab('check')">Check</button>
     <button class="tab-btn" onclick="openTab('about')">About Us</button>
 </div>
 
-<!-- ===== Home ===== -->
-<div id="home" class="content" style="display:flex;">
-    <div class="content-box">
-        <h1>Home</h1>
+<!-- ===== HOME ===== -->
+<div id="home" class="tab-content active">
+    <div class="box">
+        <h2>Home</h2>
+        <p>เว็บไซต์ตัวอย่างสำหรับการใช้งาน<br>
+           Teachable Machine Image Model</p>
+    </div>
+</div>
+
+<!-- ===== CHECK ===== -->
+<div id="check" class="tab-content">
+    <div class="box">
+        <h2>Check Image</h2>
+
+        <label for="imageUpload" class="upload-btn">เลือกภาพ</label>
+        <input type="file" id="imageUpload" accept="image/*" hidden onchange="loadImage(event)">
+
+        <div id="label-container" style="margin-top:15px;"></div>
+    </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div id="about" class="tab-content">
+    <div class="box">
+        <h2>About Us</h2>
         <p>
-            ยินดีต้อนรับสู่เว็บไซต์ตัวอย่างแบบ Responsive<br>
-            เว็บไซต์นี้ถูกออกแบบด้วย HTML, CSS และ JavaScript
-            โดยรวมโค้ดทั้งหมดไว้ในไฟล์เดียว
+            เว็บไซต์นี้พัฒนาเพื่อการเรียนรู้<br>
+            การใช้งาน AI Image Classification<br>
+            ด้วย Teachable Machine
         </p>
     </div>
 </div>
 
-<!-- ===== Check ===== -->
-<div id="check" class="content">
-    <div class="content-box">
-        <h1>Check</h1>
-        <p>
-            หน้านี้สามารถนำไปใช้สำหรับ<br>
-            ตรวจสอบข้อมูล / แสดงผลลัพธ์ / ฟังก์ชันต่าง ๆ
-        </p>
-    </div>
-</div>
-
-<!-- ===== About Us ===== -->
-<div id="about" class="content">
-    <div class="content-box">
-        <h1>About Us</h1>
-        <p>
-            เว็บไซต์นี้จัดทำขึ้นเพื่อฝึกทักษะการสร้างเว็บไซต์แบบ Responsive<br>
-            และการใช้งาน Tab Menu ด้วย JavaScript
-        </p>
-    </div>
-</div>
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
 
 <script>
+    /* ===== TAB FUNCTION ===== */
     function openTab(tabId) {
-        const contents = document.querySelectorAll('.content');
-        const buttons = document.querySelectorAll('.tab-btn');
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
 
-        contents.forEach(c => c.style.display = 'none');
-        buttons.forEach(b => b.classList.remove('active'));
-
-        document.getElementById(tabId).style.display = 'flex';
+        document.getElementById(tabId).classList.add('active');
         event.target.classList.add('active');
+    }
+
+    /* ===== TEACHABLE MACHINE ===== */
+    const URL = "https://teachablemachine.withgoogle.com/models/Jbb0sW0RG/";
+    let model;
+
+    async function init() {
+        model = await tmImage.load(URL + "model.json", URL + "metadata.json");
+    }
+    init();
+
+    function loadImage(event) {
+        const reader = new FileReader();
+        reader.onload = function () {
+            const img = new Image();
+            img.src = reader.result;
+            img.onload = () => predict(img);
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    async function predict(image) {
+        const prediction = await model.predict(image);
+
+        let best = prediction.reduce((a, b) =>
+            b.probability > a.probability ? b : a
+        );
+
+        document.getElementById("label-container").innerHTML =
+            `<b>${best.className}</b><br>
+             ความน่าจะเป็น: ${best.probability.toFixed(2)}`;
     }
 </script>
 
