@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Tab Website</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f4f7fb;
+    }
+
+    /* ===== Tab Menu ===== */
+    .tab-menu {
+        display: flex;
+        justify-content: center;
+        background-color: #0b3c8a;
+    }
+
+    .tab-menu button {
+        background: none;
+        border: none;
+        color: white;
+        padding: 15px 30px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .tab-menu button.active {
+        background-color: #1e66d0;
+        font-weight: bold;
+    }
+
+    /* ===== Content Area ===== */
+    .content {
+        display: none;
+        min-height: calc(100vh - 55px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .content-box {
+        background-color: white;
+        max-width: 600px;
+        width: 100%;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        color: #0b3c8a;
+    }
+
+    @media (max-width: 600px) {
+        .tab-menu button {
+            padding: 12px 15px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ===== Tab Menu ===== -->
+<div class="tab-menu">
+    <button class="tab-btn active" onclick="openTab('home')">Home</button>
+    <button class="tab-btn" onclick="openTab('check')">Check</button>
+    <button class="tab-btn" onclick="openTab('about')">About Us</button>
+</div>
+
+<!-- ===== Home ===== -->
+<div id="home" class="content" style="display:flex;">
+    <div class="content-box">
+        <h1>Home</h1>
+        <p>
+            ยินดีต้อนรับสู่เว็บไซต์ตัวอย่างแบบ Responsive<br>
+            เว็บไซต์นี้ถูกออกแบบด้วย HTML, CSS และ JavaScript
+            โดยรวมโค้ดทั้งหมดไว้ในไฟล์เดียว
+        </p>
+    </div>
+</div>
+
+<!-- ===== Check ===== -->
+<div id="check" class="content">
+    <div class="content-box">
+        <h1>Check</h1>
+        <p>
+            หน้านี้สามารถนำไปใช้สำหรับ<br>
+            ตรวจสอบข้อมูล / แสดงผลลัพธ์ / ฟังก์ชันต่าง ๆ
+        </p>
+    </div>
+</div>
+
+<!-- ===== About Us ===== -->
+<div id="about" class="content">
+    <div class="content-box">
+        <h1>About Us</h1>
+        <p>
+            เว็บไซต์นี้จัดทำขึ้นเพื่อฝึกทักษะการสร้างเว็บไซต์แบบ Responsive<br>
+            และการใช้งาน Tab Menu ด้วย JavaScript
+        </p>
+    </div>
+</div>
+
+<script>
+    function openTab(tabId) {
+        const contents = document.querySelectorAll('.content');
+        const buttons = document.querySelectorAll('.tab-btn');
+
+        contents.forEach(c => c.style.display = 'none');
+        buttons.forEach(b => b.classList.remove('active'));
+
+        document.getElementById(tabId).style.display = 'flex';
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
